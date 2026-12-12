@@ -35,6 +35,14 @@ public class JwtService {
                 .signWith(key)
                 .compact();
     }
+        public io.jsonwebtoken.Claims parseToken(String token) {
+            return Jwts.parser()
+                    .verifyWith(key)
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload();
+        }
+    }
 
 
-}
+
