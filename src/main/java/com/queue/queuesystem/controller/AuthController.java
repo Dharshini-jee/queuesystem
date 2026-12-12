@@ -13,6 +13,7 @@ import com.queue.queuesystem.entity.User;
 import com.queue.queuesystem.service.AuthService;
 
 import jakarta.validation.Valid;
+import com.queue.queuesystem.dto.LoginRequest;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -32,6 +33,10 @@ public class AuthController {
                 "name", user.getName(),
                 "email", user.getEmail(),
                 "role", user.getRole().name()));
+    }
+    @PostMapping("/login")
+    public ResponseEntity<Map<String, Object>> login(@Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(authService.login(request));
     }
 
 
