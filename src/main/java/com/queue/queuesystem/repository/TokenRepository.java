@@ -11,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 
 import com.queue.queuesystem.entity.Token;
 import com.queue.queuesystem.entity.TokenStatus;
+import java.util.Optional;
 
 public interface TokenRepository extends JpaRepository<Token, Long> {
 
@@ -38,4 +39,9 @@ public interface TokenRepository extends JpaRepository<Token, Long> {
          + "order by t.tokenNumber desc")
     List<Token> findCurrentlyServing(@Param("serviceId") Integer serviceId,
                                      @Param("date") LocalDate date);
+    Optional<Token> findFirstByServiceIdAndTokenDateAndStatusOrderByPriorityDescTokenNumberAsc(
+            Integer serviceId, LocalDate date, TokenStatus status);
+
+    List<Token> findByServiceIdAndTokenDateAndStatusOrderByPriorityDescTokenNumberAsc(
+            Integer serviceId, LocalDate date, TokenStatus status);
 }
