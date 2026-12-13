@@ -1,6 +1,7 @@
 package com.queue.queuesystem.controller;
 import java.util.List;
 
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -17,7 +18,7 @@ import com.queue.queuesystem.service.TokenService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PathVariable;
 import com.queue.queuesystem.dto.QueueStatusResponse;
-
+import org.springframework.web.bind.annotation.DeleteMapping;
 @RestController
 @RequestMapping("/api/tokens")
 
@@ -42,6 +43,10 @@ public class TokenController {
     @GetMapping("/{id}/status")
     public QueueStatusResponse status(@PathVariable Long id, Authentication auth) {
         return tokenService.status(auth.getName(), id);
+    }
+    @DeleteMapping("/{id}")
+    public TokenResponse cancel(@PathVariable Long id, Authentication auth) {
+        return tokenService.cancel(auth.getName(), id);
     }
 
 

@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -44,4 +45,10 @@ public interface TokenRepository extends JpaRepository<Token, Long> {
 
     List<Token> findByServiceIdAndTokenDateAndStatusOrderByPriorityDescTokenNumberAsc(
             Integer serviceId, LocalDate date, TokenStatus status);
+    
+    @Modifying
+    @Query("update Token t set t.status = com.queue.queuesystem.entity.TokenStatus.EXPIRED "
+         + "where t.status in (com.queue.queuesystem.entity.TokenStatus.WAITING, "
+         + "com.queue.queuesystem.entity.TokenStatus.CALLED) and t.tokenDate < :today")
+    int expireOldTokens(@Param("today") LocalDate today);
 }

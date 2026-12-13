@@ -110,6 +110,26 @@ public class TokenService {
                 ahead, ahead + 1, wait, nowServing);
     }
 
+    @Transactional
+    public TokenResponse cancel(String email, Long tokenId) {
+        User user = getUser(email);
+
+        Token token = tokenRepository.findById(tokenId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Token not found"));
+
+        if (!token.getUserId().equals(user.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "This is not your token");
+        }
+        if (token.getStatus() != TokenStatus.WAITING) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Only a waiting token can be cancelled");
+        }
+
+        token.setStatus(TokenStatus.CANCELLED);
+        token.setCompletedAt(LocalDateTime.now());
+        return toResponse(token);
+    }
+
     // ---------------- Staff actions ----------------
 
     @Transactional
