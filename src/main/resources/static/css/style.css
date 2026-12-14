@@ -2,6 +2,7 @@ body {
   background: #f4f6fb;
 }
 
+/* Login page */
 .auth-wrap {
   min-height: 100vh;
   display: flex;
@@ -15,4 +16,101 @@ body {
   max-width: 420px;
   border: 0;
   border-radius: 16px;
+}
+
+/* Top bar */
+.topbar {
+  background: #1f3a8a;
+  color: #fff;
+  padding: 12px 0;
+}
+
+.topbar .brand {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.topbar .user-name {
+  font-size: 0.95rem;
+}
+
+.app-container {
+  padding-top: 24px;
+  padding-bottom: 40px;
+  max-width: 900px;
+}
+
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 8px 0 16px;
+}
+
+/* Domain cards */
+.category-card {
+  display: block;
+  text-align: center;
+  padding: 24px 12px;
+  border-radius: 16px;
+  color: #1f2937;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  color: #1f2937;
+}
+
+.category-icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.category-name {
+  font-weight: 600;
+}
+
+/* Active token banner */
+.active-token {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #e3f0ff;
+  border: 2px solid #3b82f6;
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.active-label {
+  font-size: 0.8rem;
+  color: #1e40af;
+}
+
+.active-code {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.active-wait {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e40af;
+}
+
+.active-turn {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #15803d;
+}
+
+.active-sub {
+  font-size: 0.85rem;
+  color: #4b5563;
 }
