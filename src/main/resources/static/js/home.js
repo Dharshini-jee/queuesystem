@@ -1,6 +1,9 @@
 requireLogin();
 
 document.getElementById('userName').textContent = getUserName();
+if (getRole() === 'STAFF' || getRole() === 'ADMIN') {
+  document.getElementById('staffLink').classList.remove('d-none');
+}
 
 const ICONS = {
   'building-hospital': 'bi-hospital',
