@@ -75,6 +75,9 @@ async function loadActiveToken() {
     const box = document.getElementById('activeToken');
     box.className = 'active-token';
     box.textContent = '';
+    box.style.cursor = 'pointer';
+    box.addEventListener('click', () => { window.location.href = 'my-token.html'; });
+
 
     const left = el('div');
     left.appendChild(el('div', 'active-label', 'Your active token'));
