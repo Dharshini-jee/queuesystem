@@ -114,3 +114,67 @@ body {
   font-size: 0.85rem;
   color: #4b5563;
 }
+
+/* Back link */
+.back-link {
+  color: #1f3a8a;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* Branch cards */
+.branch-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.branch-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.branch-meta {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.notice {
+  font-size: 0.95rem;
+}
+
+.notice-until {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+.service-panel {
+  margin-top: 16px;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 8px;
+}
+
+.service-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.service-row:last-child {
+  border-bottom: 0;
+}
+
+.service-name {
+  font-weight: 600;
+}
